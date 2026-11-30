@@ -85,12 +85,12 @@ npm test
 
 Latest recorded run (`playwright test` against local Django + Vite):
 
-- **Result**: **3 passed** (`23.4s`), 0 failed, 0 skipped
+- **Result**: **3 passed** (`27.0s`), 0 failed, 0 skipped
 - **Coverage**:
   1. Technician Load/Unload workflow + 5-second multi-session sync to an open Auditor session (`E5` state transition `FREE -> OCCUPIED -> FREE`).
   2. Auditor 7-day dashboard, shuttle status (`SH-01`), and RBAC route restriction (`/users` blocked for Auditor).
   3. Admin user creation, role assignment (`TECHNICIAN -> AUDITOR`), mobile (`375×812`) warehouse grid overflow check, and user access removal.
-- **JSON Report**: Generated via `PLAYWRIGHT_JSON_OUTPUT_FILE` (tested at `playwright-report.json`, 7,025 bytes).
+- **JSON Report**: Generated via `PLAYWRIGHT_JSON_OUTPUT_FILE` (verified at `playwright-report.json`, 7,062 bytes).
 
 ### Backend Unit & Integration Tests
 

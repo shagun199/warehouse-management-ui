@@ -19,12 +19,11 @@ Every generated component was checked locally by running the actual build, datab
 
 - **WhiteNoise Static Directory Warning**: Running `python manage.py test` surfaced a `UserWarning` when `staticfiles/` did not exist yet; resolved by creating `STATIC_ROOT` on startup in `config/settings.py`.
 - **`SQLITE_PATH` & Idempotent Seeding**: Verified `python manage.py migrate --noinput` and `python manage.py seed_demo` against an isolated `SQLITE_PATH` file and wrote `SeedDemoCommandTests` to confirm repeated seeding updates demo accounts without duplicating users or wiping non-demo inventory.
-- **TypeScript Dependency Pinning**: `npm install` initially failed on `@types/react-dom@^18.3.11` (`ETARGET`); corrected to `^18.3.0` and verified `tsc -b && vite build` succeeded cleanly.
-- **Playwright Trace Race on Windows**: Initial Playwright run completed all API/UI interactions but hit a Windows `ENOENT` error closing manually created `browser.newContext()` traces with `trace: 'retain-on-failure'`; set `trace: 'off'` (retaining `screenshot: 'only-on-failure'`) and re-ran `npm test` against live Django + Vite servers.
+- **TypeScript Dependency Pinning & Node/DOM Types**: `npm install` initially failed on `@types/react-dom@^18.3.11` (`ETARGET`); corrected to `^18.3.0`. Added `@types/node` and `"DOM"` to `tsconfig.node.json` so `tsc -b` and `tsc -p tsconfig.node.json --noEmit` type-check `vite.config.ts`, `playwright.config.ts`, and `tests/warehouse.spec.ts` cleanly.
 - **Final Verified Test Runs**:
   - Backend: `python manage.py test -v 2` — **7/7 passed** (`19.070s`).
-  - Frontend build: `npm run build` (`tsc -b && vite build`) — exited `0`.
-  - E2E suite: `npm test` (`playwright test` on Chromium) — **3/3 passed** (`23.4s`) with `playwright-report.json` generated.
+  - Frontend build: `npm run build` (`tsc -b && vite build`) — exited `0` (`2.96s`).
+  - E2E suite: `npm test` (`playwright test` on Chromium against live Django + Vite servers) — **3/3 passed** (`27.0s`) with `playwright-report.json` (7,062 bytes) generated.
 
 ## Remaining Uncertainty
 
