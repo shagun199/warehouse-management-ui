@@ -3,6 +3,8 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import LoginPage from './pages/LoginPage';
+import ShuttlePage from './pages/ShuttlePage';
+import WarehouseMapPage from './pages/WarehouseMapPage';
 import type { UserRole } from './types/warehouse';
 
 function RequireAuth({ children }: { children: ReactNode }) {
@@ -52,7 +54,7 @@ export default function App() {
             path="/"
             element={
               <RequireAuth>
-                <PlaceholderPage title="Warehouse Map" />
+                <WarehouseMapPage />
               </RequireAuth>
             }
           />
@@ -60,7 +62,7 @@ export default function App() {
             path="/shuttle"
             element={
               <RequireAuth>
-                <PlaceholderPage title="Shuttle Status" />
+                <ShuttlePage />
               </RequireAuth>
             }
           />
