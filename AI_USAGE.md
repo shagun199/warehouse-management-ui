@@ -23,7 +23,7 @@ Every generated component was checked locally by running the actual build, datab
 - **Final Verified Test Runs**:
   - Backend: `python manage.py test -v 2` — **7/7 passed** (`19.070s`).
   - Frontend build: `npm run build` (`tsc -b && vite build`) — exited `0` (`2.96s`).
-  - E2E suite: `npm test` (`playwright test` on Chromium against live Django + Vite servers) — **3/3 passed** (`27.0s`) with `playwright-report.json` (7,062 bytes) generated.
+  - E2E suite: `npm test` (`playwright test` on Chromium against live Django + Vite servers) — **3/3 passed** (`14.6s`) with `playwright-report.json` (7,070 bytes) generated.
 
 ## Remaining Uncertainty
 
