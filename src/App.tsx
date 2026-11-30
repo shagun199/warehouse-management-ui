@@ -2,8 +2,10 @@ import type { ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import AuditorDashboardPage from './pages/AuditorDashboardPage';
 import LoginPage from './pages/LoginPage';
 import ShuttlePage from './pages/ShuttlePage';
+import UsersPage from './pages/UsersPage';
 import WarehouseMapPage from './pages/WarehouseMapPage';
 import type { UserRole } from './types/warehouse';
 
@@ -26,22 +28,16 @@ function RequireRole({ roles, children }: { roles: UserRole[]; children: ReactNo
   const { user } = useAuth();
   if (!user || !roles.includes(user.role)) {
     return (
-      <div className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-rose-900">
+      <div
+        role="alert"
+        className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-rose-900"
+      >
         <h2 className="text-base font-semibold">Access Restricted</h2>
         <p className="mt-1 text-sm">Your current role does not have permission to view this page.</p>
       </div>
     );
   }
   return <>{children}</>;
-}
-
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-lg font-semibold text-slate-900">{title}</h1>
-      <p className="mt-1 text-sm text-slate-600">Module loading in next milestone.</p>
-    </div>
-  );
 }
 
 export default function App() {
@@ -71,7 +67,7 @@ export default function App() {
             element={
               <RequireAuth>
                 <RequireRole roles={['AUDITOR', 'ADMIN']}>
-                  <PlaceholderPage title="Auditor Dashboard" />
+                  <AuditorDashboardPage />
                 </RequireRole>
               </RequireAuth>
             }
@@ -81,7 +77,7 @@ export default function App() {
             element={
               <RequireAuth>
                 <RequireRole roles={['ADMIN']}>
-                  <PlaceholderPage title="User Management" />
+                  <UsersPage />
                 </RequireRole>
               </RequireAuth>
             }
