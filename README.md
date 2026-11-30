@@ -10,9 +10,9 @@ Full-stack **5×5 Automated Shuttle Warehouse Management System** built with **R
 
 - **UI Repository**: https://github.com/shagun199/warehouse-management-ui
 - **API Repository**: https://github.com/shagun199/warehouse-management-api
-- **Hosted UI URL**: *(Pending deployment — to be added once deployed)*
-- **Hosted Login URL**: *(Pending deployment — `/login`)*
-- **Hosted API URL**: *(Pending deployment — to be added once deployed)*
+- **Hosted UI URL**: https://warehouse-management-ui-two.vercel.app
+- **Hosted Login URL**: https://warehouse-management-ui-two.vercel.app/login
+- **Hosted API URL**: https://warehouse-management-api-boel.onrender.com
 
 ## Supported Runtimes
 
@@ -85,12 +85,12 @@ npm test
 
 Latest recorded run (`playwright test` against local Django + Vite):
 
-- **Result**: **3 passed** (`14.6s`), 0 failed, 0 skipped
+- **Result**: **3 passed** (`18.1s`), 0 failed, 0 skipped
 - **Coverage**:
-  1. Technician Load/Unload workflow + 5-second multi-session sync to an open Auditor session (`E5` state transition `FREE -> OCCUPIED -> FREE`).
+  1. Technician Load/Unload workflow (including 3.5s poll-persistence check in the Load dialog) + 5-second multi-session sync to an open Auditor session (`E5` state transition `FREE -> OCCUPIED -> FREE`).
   2. Auditor 7-day dashboard, shuttle status (`SH-01`), and RBAC route restriction (`/users` blocked for Auditor).
   3. Admin user creation, role assignment (`TECHNICIAN -> AUDITOR`), mobile (`375×812`) warehouse grid overflow check, and user access removal.
-- **JSON Report**: Generated via `PLAYWRIGHT_JSON_OUTPUT_FILE` (verified at `playwright-report.json`, 7,070 bytes).
+- **JSON Report**: Generated via `PLAYWRIGHT_JSON_OUTPUT_FILE` (verified at `playwright-report.json`, 7,062 bytes).
 
 ### Backend Unit & Integration Tests
 
@@ -99,7 +99,7 @@ Latest recorded run (`playwright test` against local Django + Vite):
 python manage.py test -v 2
 ```
 
-- **Result**: **7 passed** (`19.070s`), 0 failed.
+- **Result**: **7 passed** (`26.529s`), 0 failed.
 
 ## Known Limitations
 
