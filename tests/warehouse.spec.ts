@@ -27,13 +27,19 @@ test.describe('Warehouse Management System E2E', () => {
       // Auditor cannot initiate Load
       await expect(auditorPage.getByTestId('open-load-dialog')).toHaveCount(0);
 
-      // Technician loads a pallet into E5
+      // Technician opens Load dialog and types values; verify 3s polling does not reset inputs
       await techPage.getByTestId('open-load-dialog').click();
       await techPage.getByLabel('Pallet Number').fill(palletNumber);
       await techPage.getByLabel('Barcode').fill(barcode);
       await techPage.getByLabel('Item / Product Name').fill('E2E Test Servo Pack');
       await techPage.getByLabel('Quantity').fill('14');
       await techPage.getByLabel('Destination Storage Location').selectOption('E5');
+      await techPage.waitForTimeout(3500);
+      await expect(techPage.getByLabel('Pallet Number')).toHaveValue(palletNumber);
+      await expect(techPage.getByLabel('Barcode')).toHaveValue(barcode);
+      await expect(techPage.getByLabel('Item / Product Name')).toHaveValue('E2E Test Servo Pack');
+      await expect(techPage.getByLabel('Quantity')).toHaveValue('14');
+      await expect(techPage.getByLabel('Destination Storage Location')).toHaveValue('E5');
       await techPage.getByRole('button', { name: 'Confirm Load' }).click();
 
       await expect(techPage.getByTestId('cell-E5')).toHaveAttribute('data-state', 'OCCUPIED');

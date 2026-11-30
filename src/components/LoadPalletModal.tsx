@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AlertCircle, ArrowRight, PackagePlus, X } from 'lucide-react';
 import { ApiError, api } from '../api/client';
 import type { Pallet, WarehouseLocation } from '../types/warehouse';
@@ -25,19 +25,32 @@ export default function LoadPalletModal({
   const [destinationLocation, setDestinationLocation] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (isOpen && !wasOpenRef.current) {
+      setError(null);
+      setPalletNumber('');
+      setBarcode('');
+      setItemName('');
+      setQuantity('1');
+      const validInitial = freeLocations.some((loc) => loc.code === initialLocationCode)
+        ? initialLocationCode!
+        : freeLocations[0]?.code ?? '';
+      setDestinationLocation(validInitial);
+    }
+    wasOpenRef.current = isOpen;
+  }, [isOpen, initialLocationCode, freeLocations]);
 
   useEffect(() => {
     if (!isOpen) return;
-    setError(null);
-    setPalletNumber('');
-    setBarcode('');
-    setItemName('');
-    setQuantity('1');
-    const validInitial = freeLocations.some((loc) => loc.code === initialLocationCode)
-      ? initialLocationCode!
-      : freeLocations[0]?.code ?? '';
-    setDestinationLocation(validInitial);
-  }, [isOpen, initialLocationCode, freeLocations]);
+    setDestinationLocation((current) => {
+      if (current && freeLocations.some((loc) => loc.code === current)) {
+        return current;
+      }
+      return freeLocations[0]?.code ?? '';
+    });
+  }, [isOpen, freeLocations]);
 
   if (!isOpen) return null;
 
